@@ -2,6 +2,15 @@
 [Click Here](https://github.com/ncssar/radiolog/releases/latest) for the latest release, including a Windows Installer.
 The Windows Installer is self-contained, and does not require internet access at runtime.
 
+# radiolog 4 setup notes
+------------
+RadioLog 4.0.0 was the first version to introduce CalTopo integration.  Watch [RadioLog 4 - CalTopo Integration - selecting and connecting to a map](https://youtu.be/ldk_LhHT_1s) (9 minutes).  Stay tuned for a video covering CalTopo radio marker features.
+
+RadioLog 4 uses the caltopo_python module.  So, to enable CalTopo integration, a caltopo_python configuration file (typically named cts.ini) must be created in the RadioLog .config directory with the other configuration files.
+
+See the [caltopo_python Credentials page](https://caltopo-python.readthedocs.io/en/latest/credentials.html) and follow the instructions to create the configuration file.  Keep in mind that these procedures might only work if you are a member of a team account.
+
+In addition, there are several new configuration keys that affect CalTopo integration that will need your attention.  See the descriptions for the keys that start with the name 'caltopo' in [the latest default radiolog.cfg file.](https://github.com/ncssar/radiolog/blob/master/config_default/radiolog.cfg)  
 
 # radiolog
 ------------
