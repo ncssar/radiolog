@@ -9509,7 +9509,16 @@ class optionsDialog(QDialog,Ui_optionsDialog):
 		# logging.info(json.dumps(self.parent.cts.accountData,indent=3))
 		if txt=='<Choose Acct>':
 			return
-		accountId=[a for a in self.parent.cts.accountData['accounts'] if a['properties']['title']==txt][0]['id']
+		# #863 - allow Service Account
+		# accountId=[a for a in self.parent.cts.accountData['accounts'] if a['properties']['title']==txt][0]['id']
+		# Match dropdown labels (group accounts only). Some entries in accountData['accounts']
+		# may omit properties.title (e.g. service accounts); iterating with ['title'] caused KeyError.
+		accountMatches=[a for a in self.parent.cts.groupAccounts
+			if a.get('properties',{}).get('title')==txt]
+		if not accountMatches:
+			logging.error('caltopoAccountComboBoxChanged: no group account with title %r', txt)
+			return
+		accountId=accountMatches[0]['id']
 		logging.info('  accountId='+str(accountId))
 		# time.sleep(2)
 		# groupAccountNames=[d.get('groupAccountTitle',None) for d in self.parent.caltopoMapListDicts]
